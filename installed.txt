@@ -1,0 +1,12 @@
+i3
+dunst
+feh
+vscodium
+yay
+prismlauncher
+google-chrome
+obs-studio
+gimp
+rofi
+yazi
+kitty
