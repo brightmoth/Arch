@@ -1,0 +1,7 @@
+To show password as sudo as *, do the following:
+sudo EDITOR=nano visudo -f /etc/sudoers.d/pwfeedback
+add: Defaults pwfeedback
+
+save
+run sudo -k
+run sudo true to test
