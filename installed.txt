@@ -10,3 +10,10 @@ gimp
 rofi
 yazi
 kitty
+nemo(for GUI use)
+ly (greeter on @tty2)
+cmake
+git
+vim
+discord
+mpv
