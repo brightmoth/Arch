@@ -25,9 +25,9 @@ chmod +x install.sh
 
 Read through `install.sh` before running it, so you know what it will change.
 ## Using dotsync
-# Use dry-run first to check if it can find the config files
-'''bash
+### Use dry-run first to check if it can find the config files
+```bash
 cd Arch
 python dotsync.py --dry-run
 python dotsync.py
-'''
+```
