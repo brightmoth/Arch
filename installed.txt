@@ -1,4 +1,5 @@
 i3
+polybar -> statusbar
 dunst
 feh
 vscodium
