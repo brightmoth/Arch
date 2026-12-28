@@ -1,54 +1,45 @@
-```bash
 #!/usr/bin/env bash
+set -euo pipefail
 
 # ==========================================
 # Dotfiles Backup Script
 # ==========================================
 
-# Declare locations of files that we need to copy
-main="$HOME/.config"
-
-i3="$main/i3"
-kitty="$main/kitty"
-dunst="$main/dunst"
-fastfetch="$main/fastfetch"
-i3status="$main/i3status"
-polybar="$main/polybar"
-rofi="$main/rofi"
-
-# Wallpaper directory
-wallpapers="$HOME/Pictures/Wallpapers"
-
-# Declare where we want to copy to
+config="$HOME/.config"
 destination="$HOME/dotfiles"
 
-# ==========================================
-# Create destination directory
-# ==========================================
+sources=(
+    "$config/i3"
+    "$config/kitty"
+    "$config/dunst"
+    "$config/fastfetch"
+    "$config/i3status"
+    "$config/polybar"
+    "$config/rofi"
+    "$HOME/Pictures/Wallpapers"
+)
+
+if ! command -v rsync >/dev/null; then
+    echo "rsync is not installed. Run: sudo pacman -S rsync" >&2
+    exit 1
+fi
 
 mkdir -p "$destination"
-
-# ==========================================
-# Copy dotfiles
-# ==========================================
-
 echo "Backing up dotfiles..."
 
-cp -a "$i3" "$destination/"
-cp -a "$kitty" "$destination/"
-cp -a "$dunst" "$destination/"
-cp -a "$fastfetch" "$destination/"
-cp -a "$i3status" "$destination/"
-cp -a "$polybar" "$destination/"
-cp -a "$rofi" "$destination/"
+skipped=0
+for source in "${sources[@]}"; do
+    name="$(basename "$source")"
 
-# Copy wallpapers
-cp -a "$wallpapers" "$destination/"
+    if [[ ! -d "$source" ]]; then
+        echo "  Skipping $name (not found: $source)" >&2
+        skipped=$((skipped + 1))
+        continue
+    fi
 
-# ==========================================
-# Finished
-# ==========================================
+    rsync -a --delete "$source/" "$destination/$name/"
+    echo "  Copied $name"
+done
 
-echo "Dotfiles backup completed!"
+echo "Backup finished. Skipped: $skipped"
 echo "Location: $destination"
-```
