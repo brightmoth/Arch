@@ -1,0 +1,11 @@
+From the folder you downloaded it to, install it:
+
+bash
+install -Dm755 appkill.sh ~/.local/bin/appkill
+
+Then add this to ~/.config/i3/config:
+
+bindsym $mod+Shift+x exec --no-startup-id i3-sensible-terminal -e bash ~/.local/bin/appkill
+for_window [title="^appkill$"] floating enable, resize set 700 500, move position center
+
+Reload i3 with $mod+Shift+c, and $mod+Shift+x will open the app list in a floating window. Press q then Enter to close it.
