@@ -30,6 +30,8 @@ echo "Backing up dotfiles..."
 skipped=0
 for source in "${sources[@]}"; do
     name="$(basename "$source")"
+    target="$destination/$name"
+    temp="$destination/.$name.tmp"
 
     if [[ ! -d "$source" ]]; then
         echo "  Skipping $name (not found: $source)" >&2
@@ -37,8 +39,22 @@ for source in "${sources[@]}"; do
         continue
     fi
 
-    rsync -a --delete "$source/" "$destination/$name/"
-    echo "  Copied $name"
+    # Remove leftovers from an interrupted run
+    rm -rf -- "$temp"
+
+    # Make the new copy first
+    rsync -a "$source/" "$temp/"
+
+    if [[ -e "$target" ]]; then
+        action="Replaced"
+    else
+        action="Copied"
+    fi
+
+    # Delete the previous copy and move the new one into place
+    rm -rf -- "$target"
+    mv -- "$temp" "$target"
+    echo "  $action $name"
 done
 
 echo "Backup finished. Skipped: $skipped"
