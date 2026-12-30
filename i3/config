@@ -4,22 +4,29 @@ font pango:monospace 8
 floating_modifier $mod
 tiling_drag modifier titlebar
 
+
 # Random wallpaper
-# Random wallpaper
-bindsym $mod+Shift+p exec --no-startup-id /home/ally/.config/i3/scripts/wallpaper.sh
+exec --no-startup-id ~/.fehbg
 
 exec --no-startup-id dex --autostart --environment i3
 exec --no-startup-id xset s off s noblank -dpms
 exec --no-startup-id dunst
 exec --no-startup-id nm-applet
-exec_always --no-startup-id feh --bg-fill ~/Pictures/Wallpapers/archsimplis.png
+# exec_always --no-startup-id feh --bg-fill ~/Pictures/Wallpapers/archsimplis.png
 exec_always --no-startup-id ~/.config/polybar/launch.sh
 
+# dotfiles sync
+bindsym Mod4+Shift+g exec --no-startup-id bash ~/.config/i3/scripts/dotfiles.sh
 # Apps
 bindsym $mod+Return exec kitty
 bindsym $mod+d exec --no-startup-id rofi -show drun -show-icons
 bindsym $mod+grave exec --no-startup-id codium ~/.config/
 bindsym $mod+Shift+q kill
+
+# Screenshots
+bindsym Print exec --no-startup-id maim "/home/$USER/Pictures/$(date)"
+bindsym $mod+Print exec --no-startup-id maim --window $(xdotool getactivewindow) "/home/$USER/Pictures/$(date)"
+bindsym Shift+Print exec --no-startup-id maim --select "/home/$USER/Pictures/$(date)"
 
 # Volume and brightness
 bindsym XF86AudioRaiseVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +5%
@@ -113,3 +120,4 @@ mode "resize" {
     bindsym $mod+r mode "default"
 }
 bindsym $mod+r mode "resize"
+bindsym Mod4+Shift+p exec --no-startup-id bash ~/.config/i3/scripts/wallpaper.sh
