@@ -21,3 +21,4 @@ mpv
 pipewire
 maim
 xclip
+ardour
