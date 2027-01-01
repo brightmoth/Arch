@@ -6,7 +6,7 @@ set -euo pipefail
 # ==========================================
 
 config="$HOME/.config"
-destination="$HOME/dotfiles"
+destination="$HOME/Projects/Arch"
 
 sources=(
     "$config/i3"

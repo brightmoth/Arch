@@ -4,6 +4,13 @@ font pango:monospace 8
 floating_modifier $mod
 tiling_drag modifier titlebar
 
+# gaps
+gaps inner 5
+gaps outer 5
+
+#  Screenshots
+bindsym Print exec --no-startup-id maim ~/Pictures/screenshot.png
+bindsym Shift+Print exec --no-startup-id maim --select ~/Pictures/selection.png
 
 # Random wallpaper
 exec --no-startup-id ~/.fehbg
@@ -22,11 +29,6 @@ bindsym $mod+Return exec kitty
 bindsym $mod+d exec --no-startup-id rofi -show drun -show-icons
 bindsym $mod+grave exec --no-startup-id codium ~/.config/
 bindsym $mod+Shift+q kill
-
-# Screenshots
-bindsym Print exec --no-startup-id maim "/home/$USER/Pictures/$(date)"
-bindsym $mod+Print exec --no-startup-id maim --window $(xdotool getactivewindow) "/home/$USER/Pictures/$(date)"
-bindsym Shift+Print exec --no-startup-id maim --select "/home/$USER/Pictures/$(date)"
 
 # Volume and brightness
 bindsym XF86AudioRaiseVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +5%
